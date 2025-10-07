@@ -1,0 +1,2329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<!-- ====== STYLISH HEADER WITH LOGO & WHATSAPP PANEL ====== -->
+<header class="site-header">
+  <div class="header-inner">
+    <!-- Logo -->
+    <a href="javascript:void(0)" class="logo-wrap">
+      <img src="https://i.postimg.cc/dtV857nd/Untitled-design-7-removebg-preview.png" alt="Site Logo" class="logo">
+    </a>
+
+    <!-- WhatsApp Panel -->
+    <a class="whatsapp-panel" href="https://wa.me/923150265629" target="_blank" rel="noopener noreferrer">
+  <img src="https://i.postimg.cc/6TsVbK0L/whatsapp.png" alt="WhatsApp" class="wa-icon">
+  <span class="wa-number">+92 315 0265629</span>
+</a>
+
+  </div>
+</header>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  /* Header */
+  .site-header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    padding: 12px 0;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Logo */
+  .logo {
+    height: 120px;
+    width: auto;
+    transition: transform 0.3s ease;
+  }
+  .logo-wrap:hover .logo {
+    transform: scale(1.1);
+  }
+
+  /* WhatsApp Panel */
+  .whatsapp-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .whatsapp-panel svg { width: 24px; height: 24px; }
+  .whatsapp-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(37,211,102,0.35);
+  }
+  .wa-number {
+    font-size: 1rem;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .logo { height: 100px; }
+    .whatsapp-panel { padding: 6px 14px; gap: 8px; }
+  }
+  @media (max-width: 480px) {
+    .logo { height: 80px; }
+    .whatsapp-panel { padding: 6px 12px; gap: 6px; }
+    .wa-number { display: none; }
+  }
+</style>
+
+<title>Product Cards with Tilt + Shine</title>
+
+<style>
+  body{
+    margin:0;
+    font-family:'Segoe UI',system-ui,-apple-system,"Helvetica Neue",Arial;
+    background:#fff;
+    min-height:100vh;
+    padding:40px 20px;
+    color:#111827;
+    box-sizing:border-box;
+  }
+
+  .container{ max-width:1280px; margin:0 auto; }
+
+  .products-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  @media(max-width:1100px){.products-grid{grid-template-columns:repeat(3,1fr);} }
+  @media(max-width:900px){.products-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:480px){.products-grid{grid-template-columns:1fr;} }
+
+  .card{
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:transform .28s, box-shadow .28s;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    transform-style:preserve-3d;
+  }
+
+  .card::after{
+    content:"";
+    position:absolute;
+    top:0;left:-75%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(120deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 100%);
+    transform:skewX(-25deg);
+    transition:all .5s ease;
+    opacity:0;
+  }
+  .card:hover::after{
+    left:130%;
+    opacity:1;
+  }
+
+  .card:hover{
+    box-shadow:0 14px 36px rgba(0,0,0,.15);
+  }
+
+  .badge{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:linear-gradient(90deg,#a90329,#c44848,#aa2238);
+    color:#fff;
+    padding:6px 10px;
+    font-size:11px;
+    font-weight:700;
+    border-radius:10px;
+    letter-spacing:.6px;
+    box-shadow:0 4px 14px rgba(0,0,0,.12);
+    text-transform:uppercase;
+  }
+
+  .img{
+    height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg,#fbfbfb,#f7f7f7);
+    position:relative;
+    overflow:hidden;
+  }
+  .img img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    padding:12px;
+    transition:transform .45s ease;
+  }
+  .card:hover .img img{ transform:scale(1.08); }
+
+  .info{
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1;
+  }
+  .cat{font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:1px;}
+  .title{font-size:16px;font-weight:800;color:#0f1724;margin:0;}
+  .desc{font-size:13px;color:#52525B;line-height:1.4;margin:0;}
+
+  .swatches{display:flex;gap:8px;margin-top:8px;}
+  .swatch{
+    min-width:48px;
+    min-height:30px;
+    border-radius:8px;
+    border:1px solid #16a34a;
+    background:linear-gradient(90deg,#16a34a,#10b981);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-weight:700;
+    font-size:13px;
+    padding:4px 8px;
+  }
+
+  .bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:auto;
+  }
+  .price .new{font-size:18px;font-weight:800;color:#0f1724;}
+
+  /* ==== Fixed Animated Button ==== */
+  .btn{
+    position:relative;
+    overflow:hidden;
+    height:2.5rem;
+    padding:0 1.5rem;
+    border-radius:1.25rem;
+    background:linear-gradient(45deg,#0f1724,#3f3f46);
+    background-size:400%;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:700;
+    transition:transform .2s ease;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .btn:hover{transform:scale(1.05);}
+  .btn::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;
+    transform:scaleX(0);
+    transform-origin:0 50%;
+    width:100%;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(82.3deg,#16a34a 10.8%,#10b981 94.3%);
+    transition:all .475s;
+    z-index:0;
+  }
+  .btn:hover::before{transform:scaleX(1);}
+  .btn span{
+    position:relative;
+    z-index:1;
+  }
+
+  .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid #F3F4F6;
+    padding-top:12px;
+    margin-top:12px;
+    font-size:13px;
+  }
+  .rating{color:#f59e0b;font-weight:800;}
+  .rcount{font-size:12px;color:#6b7280;margin-left:6px;font-weight:600;}
+</style>
+
+</head>
+<body>
+<div class="container">
+  <div class="products-grid">
+
+<!-- CARD 1 -->
+<article class="card tilt" 
+  data-unit-price="10750" 
+  data-product-name="XXXL Kainat 1121" 
+  data-product-variant="Double Steam Rice" 
+  data-product-size="25 KG" 
+  data-product-img="https://i.postimg.cc/MHssyZ0P/Kainaat-Double-Steam-Supreme-300x300.png" 
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge">Hot</span>
+    <img src="https://i.postimg.cc/MHssyZ0P/Kainaat-Double-Steam-Supreme-300x300.png" alt="XXXL Kainat 1121">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM SUPREME STEAM</div>
+    <h2 class="title">XXXL Kainat 1121</h2>
+    <p class="desc">Double Steam Rice</p>
+
+    <div class="swatches">
+      <span class="swatch">25 KG</span>
+    </div>
+
+    <!-- Quantity selector -->
+    <div class="order-controls">
+      <label for="qty-xxxl">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-xxxl" class="qty-input" type="number" min="1" value="1" step="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">10,750</span></div>
+        <div>Total: Rs. <span class="total-price">10,750</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="price"><div class="new">Rs. <span class="unit-price-inline">10,750</span></div></div>
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 5.0 <span class="rcount">(30)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const unitPrice = Number(card.dataset.unitPrice) || 10750;
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const unitPriceEls = card.querySelectorAll('.unit-price, .unit-price-inline');
+      const placeBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+      const plus = card.querySelector('.qty-btn.plus');
+      const minus = card.querySelector('.qty-btn.minus');
+
+      const formatNumber = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+      function updateTotal() {
+        let qty = parseInt(qtyInput.value) || 1;
+        if (qty < 1) qty = 1;
+        qtyInput.value = qty;
+        totalPriceEl.textContent = formatNumber(qty * unitPrice);
+      }
+
+      plus.onclick = () => { qtyInput.value = +qtyInput.value + 1; updateTotal(); };
+      minus.onclick = () => { qtyInput.value = Math.max(1, +qtyInput.value - 1); updateTotal(); };
+      qtyInput.oninput = updateTotal;
+
+      unitPriceEls.forEach(el => (el.textContent = formatNumber(unitPrice)));
+      updateTotal();
+
+      function sendWhatsApp() {
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * unitPrice;
+        const msg = `Assalamualaikum 👋
+
+I would like to place an order:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖ Size: ${productSize}
+🛍 Quantity: ${qty} bag(s)
+💰 Unit Price: Rs. ${formatNumber(unitPrice)}
+💵 Total Price: Rs. ${formatNumber(total)}
+
+Kindly confirm availability and delivery details. Thank you!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      placeBtn.onclick = sendWhatsApp;
+      imgLink.onclick = sendWhatsApp;
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 2 — XXL Superior Quality Basmati Rice -->
+<article class="card tilt" 
+  data-unit-price="10000" 
+  data-product-name="XXL Superior Quality" 
+  data-product-variant="Basmati Rice" 
+  data-product-size="25 KG" 
+  data-product-img="https://uploads.onecompiler.io/43x3ptpge/43xk4gbtq/INAM-RIWAYATI-STEAM-1-300x300.png" 
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge">Hot</span>
+    <img src="https://uploads.onecompiler.io/43x3ptpge/43xk4gbtq/INAM-RIWAYATI-STEAM-1-300x300.png" alt="XXL Superior Quality">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM RIWAYTI STEAM</div>
+    <h3 class="title">XXL Superior Quality</h3>
+    <p class="desc">Basmati Rice</p>
+
+    <div class="swatches">
+      <span class="swatch">25 KG</span>
+    </div>
+
+    <!-- Quantity selector -->
+    <div class="order-controls">
+      <label for="qty-xxl">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-xxl" class="qty-input" type="number" min="1" value="1" step="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">10,000</span></div>
+        <div>Total: Rs. <span class="total-price">10,000</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="price"><div class="new">₨ <span class="unit-price-inline">10,000</span></div></div>
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 5.0 <span class="rcount">(30)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const unitPrice = Number(card.dataset.unitPrice) || 10000;
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const unitPriceEls = card.querySelectorAll('.unit-price, .unit-price-inline');
+      const placeBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+      const plus = card.querySelector('.qty-btn.plus');
+      const minus = card.querySelector('.qty-btn.minus');
+
+      const formatNumber = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+      function updateTotal() {
+        let qty = parseInt(qtyInput.value) || 1;
+        if (qty < 1) qty = 1;
+        qtyInput.value = qty;
+        totalPriceEl.textContent = formatNumber(qty * unitPrice);
+      }
+
+      plus.onclick = () => { qtyInput.value = +qtyInput.value + 1; updateTotal(); };
+      minus.onclick = () => { qtyInput.value = Math.max(1, +qtyInput.value - 1); updateTotal(); };
+      qtyInput.oninput = updateTotal;
+
+      unitPriceEls.forEach(el => (el.textContent = formatNumber(unitPrice)));
+      updateTotal();
+
+      function sendWhatsApp() {
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * unitPrice;
+        const msg = `Assalamualaikum 👋
+
+I would like to place an order:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖ Size: ${productSize}
+🛍 Quantity: ${qty} bag(s)
+💰 Unit Price: Rs. ${formatNumber(unitPrice)}
+💵 Total Price: Rs. ${formatNumber(total)}
+
+Kindly confirm availability and delivery details. Thank you!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      placeBtn.onclick = sendWhatsApp;
+      imgLink.onclick = sendWhatsApp;
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 3 — XXL Premium Quality Yet Economical -->
+<article class="card tilt" 
+  data-unit-price="9500" 
+  data-product-name="XXL Premium Quality" 
+  data-product-variant="Yet Economical" 
+  data-product-size="25 KG" 
+  data-product-img="https://i.postimg.cc/zfbVNxPk/Premium-e-1-300x300-1.png" 
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge">Hot</span>
+    <img src="https://i.postimg.cc/zfbVNxPk/Premium-e-1-300x300-1.png" alt="XXL Premium Quality">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM PREMIUM STEAM</div>
+    <h3 class="title">XXL Premium Quality</h3>
+    <p class="desc">Yet Economical</p>
+
+    <div class="swatches">
+      <span class="swatch">25 KG</span>
+    </div>
+
+    <!-- Quantity selector -->
+    <div class="order-controls">
+      <label for="qty-premium">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-premium" class="qty-input" type="number" min="1" value="1" step="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">9,500</span></div>
+        <div>Total: Rs. <span class="total-price">9,500</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="price"><div class="new">₨ <span class="unit-price-inline">9,500</span></div></div>
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 5.0 <span class="rcount">(30)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const unitPrice = Number(card.dataset.unitPrice) || 9500;
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const unitPriceEls = card.querySelectorAll('.unit-price, .unit-price-inline');
+      const placeBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+      const plus = card.querySelector('.qty-btn.plus');
+      const minus = card.querySelector('.qty-btn.minus');
+
+      const formatNumber = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+      function updateTotal() {
+        let qty = parseInt(qtyInput.value) || 1;
+        if (qty < 1) qty = 1;
+        qtyInput.value = qty;
+        totalPriceEl.textContent = formatNumber(qty * unitPrice);
+      }
+
+      plus.onclick = () => { qtyInput.value = +qtyInput.value + 1; updateTotal(); };
+      minus.onclick = () => { qtyInput.value = Math.max(1, +qtyInput.value - 1); updateTotal(); };
+      qtyInput.oninput = updateTotal;
+
+      unitPriceEls.forEach(el => (el.textContent = formatNumber(unitPrice)));
+      updateTotal();
+
+      function sendWhatsApp() {
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * unitPrice;
+        const msg = `Assalamualaikum 👋
+
+I would like to place an order:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖ Size: ${productSize}
+🛍 Quantity: ${qty} bag(s)
+💰 Unit Price: Rs. ${formatNumber(unitPrice)}
+💵 Total Price: Rs. ${formatNumber(total)}
+
+Kindly confirm availability and delivery details. Thank you!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      placeBtn.onclick = sendWhatsApp;
+      imgLink.onclick = sendWhatsApp;
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 4 — XL Quality Basmati Blended Rice -->
+<article class="card tilt" 
+  data-unit-price="8875" 
+  data-product-name="XL Quality Basmati" 
+  data-product-variant="Blended Rice" 
+  data-product-size="25 KG" 
+  data-product-img="https://i.postimg.cc/85XKvPb1/Inam-Classic-Steam-or-White-1-300x300.png" 
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge">Hot</span>
+    <img src="https://i.postimg.cc/85XKvPb1/Inam-Classic-Steam-or-White-1-300x300.png" alt="XL Quality Basmati">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM CLASSIC STEAM</div>
+    <h3 class="title">XL Quality Basmati</h3>
+    <p class="desc">Blended Rice</p>
+
+    <div class="swatches">
+      <span class="swatch">25 KG</span>
+    </div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-xl">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-xl" class="qty-input" type="number" min="1" value="1" step="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">8,875</span></div>
+        <div>Total: Rs. <span class="total-price">8,875</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="price"><div class="new">₨ <span class="unit-price-inline">8,875</span></div></div>
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 5.0 <span class="rcount">(30)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const unitPrice = Number(card.dataset.unitPrice) || 8875;
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+      
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const unitPriceEls = card.querySelectorAll('.unit-price, .unit-price-inline');
+      const placeBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+      const plus = card.querySelector('.qty-btn.plus');
+      const minus = card.querySelector('.qty-btn.minus');
+
+      const formatNumber = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+      function updateTotal() {
+        let qty = parseInt(qtyInput.value) || 1;
+        if (qty < 1) qty = 1;
+        qtyInput.value = qty;
+        totalPriceEl.textContent = formatNumber(qty * unitPrice);
+      }
+
+      plus.onclick = () => { qtyInput.value = +qtyInput.value + 1; updateTotal(); };
+      minus.onclick = () => { qtyInput.value = Math.max(1, +qtyInput.value - 1); updateTotal(); };
+      qtyInput.oninput = updateTotal;
+
+      unitPriceEls.forEach(el => (el.textContent = formatNumber(unitPrice)));
+      updateTotal();
+
+      function sendWhatsApp() {
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * unitPrice;
+        const msg = `Assalamualaikum 👋
+
+I would like to place an order:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖ Size: ${productSize}
+🛍 Quantity: ${qty} bag(s)
+💰 Unit Price: Rs. ${formatNumber(unitPrice)}
+💵 Total Price: Rs. ${formatNumber(total)}
+
+Kindly confirm availability and delivery details. Thank you!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      placeBtn.onclick = sendWhatsApp;
+      imgLink.onclick = sendWhatsApp;
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 5 — XL Quality Basmati (INAM YADGAR STEAM) -->
+<article class="card tilt" 
+  data-unit-price="8250" 
+  data-product-name="XL Quality Basmati" 
+  data-product-variant="Blended Rice" 
+  data-product-size="25 KG" 
+  data-product-img="https://i.postimg.cc/qqfmwDWh/Inam-Yadgar-Steam-White-1-300x300-1.png" 
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge">Hot</span>
+    <img src="https://i.postimg.cc/qqfmwDWh/Inam-Yadgar-Steam-White-1-300x300-1.png" alt="XL Quality Basmati">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM YADGAR STEAM</div>
+    <h3 class="title">XL Quality Basmati</h3>
+    <p class="desc">Blended Rice</p>
+
+    <div class="swatches">
+      <span class="swatch">25 KG</span>
+    </div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-yadgar">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-yadgar" class="qty-input" type="number" min="1" value="1" step="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">8,250</span></div>
+        <div>Total: Rs. <span class="total-price">8,250</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="price"><div class="new">₨ <span class="unit-price-inline">8,250</span></div></div>
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 5.0 <span class="rcount">(30)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const unitPrice = Number(card.dataset.unitPrice) || 8250;
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+      
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const unitPriceEls = card.querySelectorAll('.unit-price, .unit-price-inline');
+      const placeBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+      const plus = card.querySelector('.qty-btn.plus');
+      const minus = card.querySelector('.qty-btn.minus');
+
+      const formatNumber = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+      function updateTotal() {
+        let qty = parseInt(qtyInput.value) || 1;
+        if (qty < 1) qty = 1;
+        qtyInput.value = qty;
+        totalPriceEl.textContent = formatNumber(qty * unitPrice);
+      }
+
+      plus.onclick = () => { qtyInput.value = +qtyInput.value + 1; updateTotal(); };
+      minus.onclick = () => { qtyInput.value = Math.max(1, +qtyInput.value - 1); updateTotal(); };
+      qtyInput.oninput = updateTotal;
+
+      unitPriceEls.forEach(el => (el.textContent = formatNumber(unitPrice)));
+      updateTotal();
+
+      function sendWhatsApp() {
+        const qty = parseInt(qtyInput.value) || 1;
+        const total = qty * unitPrice;
+        const msg = `Assalamualaikum 👋
+
+I would like to place an order:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖ Size: ${productSize}
+🛍 Quantity: ${qty} bag(s)
+💰 Unit Price: Rs. ${formatNumber(unitPrice)}
+💵 Total Price: Rs. ${formatNumber(total)}
+
+Kindly confirm availability and delivery details. Thank you!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      placeBtn.onclick = sendWhatsApp;
+      imgLink.onclick = sendWhatsApp;
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 6 -->
+<article class="card tilt">
+  <a href="https://www.zubairashrafi.com/product/economy-basmati-rice/" target="_blank" class="img">
+    <span class="badge">Out Of Stock</span>
+    <img src="https://i.postimg.cc/bvhwXqkh/Inam-budget-Steam-or-White-1-2-300x300.png" alt="INAM Riwayati Steam">
+  </a>
+  <div class="info">
+    <div class="cat">INAM BUDGET STEAM</div>
+    <h3 class="title">Economy Basmati Rice</h3>
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+    <div class="bottom">
+    </div>
+    <div class="meta">
+      <div class="rating">★ 4.0 <span class="rcount">(24)</span></div>
+      <div class="stock">Out Of stock</div>
+    </div>
+  </div>
+</article>
+
+<!-- CARD 7 — CSR Double Steam (INAM SATRANGI STEAM) -->
+<article class="card tilt"
+  data-unit-price="8250"
+  data-product-name="CSR Double Steam"
+  data-product-variant="INAM SATRANGI STEAM"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/9FHmwWg2/Satrangi-CSR-300x300.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/9FHmwWg2/Satrangi-CSR-300x300.png" alt="CSR Double Steam">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM SATRANGI STEAM</div>
+    <h3 class="title">CSR Double Steam</h3>
+    <p class="desc">Basmati Rice</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-csr">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-csr" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">8,250</span></div>
+        <div>Total: Rs. <span class="total-price">8,250</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 3.0 <span class="rcount">(19)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const unitPrice = parseInt(card.dataset.unitPrice);
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = unitPrice * qty;
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (unitPrice * qty).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 8 — XXXL Authentic Traditional (INAM DELUXE WHITE) -->
+<article class="card tilt"
+  data-unit-price="10000"
+  data-product-name="XXXL Authentic Traditional"
+  data-product-variant="INAM DELUXE WHITE"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/hjCmPX1s/Deluxe-eng-300x300-1.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/hjCmPX1s/Deluxe-eng-300x300-1.png" alt="INAM DELUXE WHITE">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM DELUXE WHITE</div>
+    <h3 class="title">XXXL Authentic Traditional</h3>
+    <p class="desc">Non Steamed Rice</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-deluxe">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-deluxe" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">10,750</span></div>
+        <div>Total: Rs. <span class="total-price">10,750</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 2.0 <span class="rcount">(10)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <style>
+    /* === Quantity Section === */
+    .order-controls {
+      margin: 14px 0;
+      font-family: "Poppins", sans-serif;
+    }
+    .order-controls label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #666;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: #e0e0e0;
+      color: #333;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .qty-btn:hover {
+      background: #222;
+      color: #fff;
+    }
+    .qty-input {
+      width: 70px;
+      text-align: center;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      padding: 5px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #333;
+      outline: none;
+    }
+    .price-info {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #555;
+      margin-top: 4px;
+    }
+    .badge.hot {
+      background: #e53935;
+    }
+  </style>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const baseUnitPrice = parseInt(card.dataset.unitPrice);
+
+      // KG per bag extract
+      const kgMatch = card.dataset.productSize.match(/\d+/);
+      const kgPerBag = kgMatch ? parseInt(kgMatch[0]) : 25;
+      const extraPerKg = 30;
+      const extraPerBag = kgPerBag * extraPerKg; // Rs. extra per bag
+
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = qty * (baseUnitPrice + extraPerBag);
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (qty * (baseUnitPrice + extraPerBag)).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+
+
+<!-- CARD 9 — XXL Premium Quality Yet Economical Non Steamed (INAM PREMIUM WHITE) -->
+<article class="card tilt"
+  data-unit-price="6900"
+  data-product-name="XXL Premium Quality Yet Economical Non Steamed"
+  data-product-variant="INAM PREMIUM WHITE"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/zfbVNxPk/Premium-e-1-300x300-1.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/zfbVNxPk/Premium-e-1-300x300-1.png" alt="INAM PREMIUM WHITE">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM PREMIUM WHITE</div>
+    <h3 class="title">XXL Premium Quality</h3>
+    <p class="desc">Yet Economical Non Steamed</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-premium-white">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-premium-white" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">7,650</span></div>
+        <div>Total: Rs. <span class="total-price">7,650</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 3.0 <span class="rcount">(27)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <style>
+    /* === Quantity Section === */
+    .order-controls {
+      margin: 14px 0;
+      font-family: "Poppins", sans-serif;
+    }
+    .order-controls label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #666;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: #e0e0e0;
+      color: #333;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .qty-btn:hover {
+      background: #222;
+      color: #fff;
+    }
+    .qty-input {
+      width: 70px;
+      text-align: center;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      padding: 5px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #333;
+      outline: none;
+    }
+    .price-info {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #555;
+      margin-top: 4px;
+    }
+    .badge.hot {
+      background: #e53935;
+    }
+  </style>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const baseUnitPrice = parseInt(card.dataset.unitPrice);
+
+      // KG per bag extract
+      const kgMatch = card.dataset.productSize.match(/\d+/);
+      const kgPerBag = kgMatch ? parseInt(kgMatch[0]) : 25;
+      const extraPerKg = 30;
+      const extraPerBag = kgPerBag * extraPerKg; // Rs. extra per bag
+
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = qty * (baseUnitPrice + extraPerBag);
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (qty * (baseUnitPrice + extraPerBag)).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 10 -->
+<article class="card tilt">
+  <a href="https://www.zubairashrafi.com/product/xl-quality-basmati-blended-rice-3/" target="_blank" class="img">
+    <span class="badge">Out Of stock</span>
+    <img src="https://i.postimg.cc/85XKvPb1/Inam-Classic-Steam-or-White-1-300x300.png" alt="INAM Riwayati Steam">
+  </a>
+  <div class="info">
+    <div class="cat">INAM CLASSIC WHITE</div>
+    <h3 class="title">XL Quality Basmati Blended </h3>
+    <p class="desc">Non Steamed Rice</p>
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+    <div class="bottom">
+      
+    </div>
+    <div class="meta">
+      <div class="rating">★ 2.0 <span class="rcount">(15)</span></div>
+      <div class="stock">Out Of stock</div>
+    </div>
+  </div>
+</article>
+
+<!-- CARD 1 -->
+<article class="card tilt">
+  <a href="https://www.zubairashrafi.com/product/xl-quality-basmati-blended-rice-4/" target="_blank" class="img">
+    <span class="badge">Out Of stock</span>
+    <img src="https://i.postimg.cc/qqfmwDWh/Inam-Yadgar-Steam-White-1-300x300-1.png" alt="INAM Riwayati Steam">
+  </a>
+  <div class="info">
+    <div class="cat">INAM YADGAR WHITE</div>
+    <h3 class="title">XXL Superior Quality</h3>
+    <p class="desc">Superior basmati rice, store-sized sack.</p>
+
+    <div class="swatches">
+      <span class="swatch">25 KG</span>
+    </div>
+
+    <div class="bottom">
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 4.0 <span class="rcount">(24)</span></div>
+      <div class="stock">Out Of stock</div>
+    </div>
+  </div>
+</article>
+
+<!-- CARD 2 -->
+<article class="card tilt">
+  <a href="https://www.zubairashrafi.com/product/traditional-super-kernal-basmati-rice/" target="_blank" class="img">
+    <span class="badge">Out Of stock</span>
+    <img src="https://i.postimg.cc/FHRjd5KL/soghat-300x300.png" alt="INAM Riwayati Steam">
+  </a>
+  <div class="info">
+    <div class="cat">INAM SOGHAT E STEAM</div>
+    <h3 class="title">Traditional Super 
+</h3>
+    <p class="desc">Kernal Basmati Rice</p>
+
+    <div class="swatches">
+      <span class="swatch">25 KG</span>
+    </div>
+
+    <div class="bottom">
+    
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 3.0 <span class="rcount">(20)</span></div>
+      <div class="stock">Out Of stock</div>
+    </div>
+  </div>
+</article>
+
+<!-- CARD 3 -->
+<article class="card tilt">
+  <a href="https://www.zubairashrafi.com/product/traditional-super-kernal-non-steamed-basmati-rice/" target="_blank" class="img">
+    <span class="badge">Out Of stock</span>
+    <img src="https://i.postimg.cc/FHRjd5KL/soghat-300x300.png" alt="INAM Riwayati Steam">
+  </a>
+  <div class="info">
+    <div class="cat">INAM SOGHAT E WHITE</div>
+    <h3 class="title">Traditional Super Kernal
+</h3>
+    <p class="desc"> Non Steamed Basmati Rice</p>
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+    <div class="bottom">
+    </div>
+    <div class="meta">
+      <div class="rating">★ 3.0 <span class="rcount">(10)</span></div>
+      <div class="stock">Out Of stock</div>
+    </div>
+  </div>
+</article>
+
+<!-- CARD 4 — INAM GOLD SELLA -->
+<article class="card tilt"
+  data-unit-price="9500"
+  data-product-name="XXXL Kainat 1121 Double Steam Sella Rice"
+  data-product-variant="INAM GOLD SELLA"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/KzMnQPXP/gold-e-300x300.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/KzMnQPXP/gold-e-300x300.png" alt="INAM GOLD SELLA">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM GOLD SELLA</div>
+    <h3 class="title">XXXL Kainat 1121</h3>
+    <p class="desc">Double Steam Sella Rice</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-gold-sella">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-gold-sella" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">10,250</span></div>
+        <div>Total: Rs. <span class="total-price">10,250</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 4.0 <span class="rcount">(29)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const baseUnitPrice = parseInt(card.dataset.unitPrice);
+
+      // KG per bag extract
+      const kgMatch = card.dataset.productSize.match(/\d+/);
+      const kgPerBag = kgMatch ? parseInt(kgMatch[0]) : 25;
+      const extraPerKg = 30;
+      const extraPerBag = kgPerBag * extraPerKg; // Rs. extra per bag
+
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = qty * (baseUnitPrice + extraPerBag);
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (qty * (baseUnitPrice + extraPerBag)).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 5 -->
+<!-- CARD — INAM SILVER SELLA -->
+<article class="card tilt"
+  data-unit-price="8000"
+  data-product-name="XXL Double Steam Sella Rice"
+  data-product-variant="INAM SILVER SELLA"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/s2Ff77JN/silver-sella-eng-300x300.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/s2Ff77JN/silver-sella-eng-300x300.png" alt="INAM SILVER SELLA">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM SILVER SELLA</div>
+    <h3 class="title">XXL Double Steam</h3>
+    <p class="desc">Sella Rice</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-silver-sella">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-silver-sella" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">8,750</span></div>
+        <div>Total: Rs. <span class="total-price">8,750</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 2.0 <span class="rcount">(09)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const baseUnitPrice = parseInt(card.dataset.unitPrice);
+
+      // KG per bag extract
+      const kgMatch = card.dataset.productSize.match(/\d+/);
+      const kgPerBag = kgMatch ? parseInt(kgMatch[0]) : 25;
+      const extraPerKg = 30;
+      const extraPerBag = kgPerBag * extraPerKg; // Rs. extra per bag
+
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = qty * (baseUnitPrice + extraPerBag);
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (qty * (baseUnitPrice + extraPerBag)).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+<!-- CARD — INAM SHORT SUPREME STEAM -->
+<article class="card tilt"
+  data-unit-price="7250"
+  data-product-name="Short Grain Supreme Basmati Rice"
+  data-product-variant="INAM SHORT SUPREME STEAM"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/Ghqq4jb4/Short-Grain-Supreme-Basmati-Rice-300x300.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/Ghqq4jb4/Short-Grain-Supreme-Basmati-Rice-300x300.png" alt="INAM SHORT SUPREME STEAM">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM SHORT SUPREME STEAM</div>
+    <h3 class="title">Short Grain Supreme</h3>
+    <p class="desc">Basmati Rice</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-short-steam">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-short-steam" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">8,000</span></div>
+        <div>Total: Rs. <span class="total-price">8,000</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 5.0 <span class="rcount">(30)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const baseUnitPrice = parseInt(card.dataset.unitPrice);
+
+      // KG per bag extract
+      const kgMatch = card.dataset.productSize.match(/\d+/);
+      const kgPerBag = kgMatch ? parseInt(kgMatch[0]) : 25;
+      const extraPerKg = 30;
+      const extraPerBag = kgPerBag * extraPerKg; // Rs. extra per bag
+
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = qty * (baseUnitPrice + extraPerBag);
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (qty * (baseUnitPrice + extraPerBag)).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 8 -->
+<!-- CARD — INAM SHORT KASTURI STEAM -->
+<article class="card tilt"
+  data-unit-price="6000"
+  data-product-name="Short Grain Premium Basmati Rice"
+  data-product-variant="INAM SHORT KASTURI STEAM"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/9fpM2zdV/kastoori-300x300.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/9fpM2zdV/kastoori-300x300.png" alt="INAM SHORT KASTURI STEAM">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM SHORT KASTURI STEAM</div>
+    <h3 class="title">Short Grain Premium</h3>
+    <p class="desc">Basmati Rice</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-kasturi-steam">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-kasturi-steam" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">6,750</span></div>
+        <div>Total: Rs. <span class="total-price">6,750</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 3.0 <span class="rcount">(24)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const baseUnitPrice = parseInt(card.dataset.unitPrice);
+
+      // KG per bag extract
+      const kgMatch = card.dataset.productSize.match(/\d+/);
+      const kgPerBag = kgMatch ? parseInt(kgMatch[0]) : 25;
+      const extraPerKg = 30;
+      const extraPerBag = kgPerBag * extraPerKg; // Rs. extra per bag
+
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = qty * (baseUnitPrice + extraPerBag);
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (qty * (baseUnitPrice + extraPerBag)).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+
+
+<!-- CARD 9 -->
+<article class="card tilt">
+  <a href="https://www.zubairashrafi.com/product/short-grain-premium-non-steamed-basmati-rice/" target="_blank" class="img">
+    <span class="badge">Out Of Stock</span>
+    <img src="https://i.postimg.cc/HshvStFs/Inam-Yadgar-Short-Grain-1-300x300.png" alt="INAM SHORT PREMIUM WHITE">
+  </a>
+  <div class="info">
+    <div class="cat">INAM SHORT PREMIUM WHITE</div>
+    <h3 class="title">Short Grain Premium 
+</h3>
+    <p class="desc">Non Steamed Basmati Rice</p>
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+    <div class="bottom">
+    </div>
+    <div class="meta">
+      <div class="rating">★ 3.0 <span class="rcount">(12)</span></div>
+      <div class="stock">Out Of Stock</div>
+    </div>
+  </div>
+</article>
+
+<!-- CARD 10 -->
+<!-- CARD — INAM SHORT DELUXE WHITE -->
+<article class="card tilt"
+  data-unit-price="10000"
+  data-product-name="Short Grain Deluxe Non Steam Basmati Rice"
+  data-product-variant="INAM SHORT DELUXE WHITE"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/05mN5tdK/short-grain-300x300.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/05mN5tdK/short-grain-300x300.png" alt="INAM SHORT DELUXE WHITE">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM SHORT DELUXE WHITE</div>
+    <h3 class="title">Short Grain Deluxe</h3>
+    <p class="desc">Non Steam Basmati Rice</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-short-deluxe-white">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-short-deluxe-white" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">10,750</span></div>
+        <div>Total: Rs. <span class="total-price">10,750</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 3.0 <span class="rcount">(30)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const baseUnitPrice = parseInt(card.dataset.unitPrice);
+
+      // KG per bag extract
+      const kgMatch = card.dataset.productSize.match(/\d+/);
+      const kgPerBag = kgMatch ? parseInt(kgMatch[0]) : 25;
+      const extraPerKg = 30;
+      const extraPerBag = kgPerBag * extraPerKg; // Rs. extra per bag
+
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = qty * (baseUnitPrice + extraPerBag);
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (qty * (baseUnitPrice + extraPerBag)).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD 1 -->
+<!-- CARD — INAM B-1 SUPREME STEAM -->
+<article class="card tilt"
+  data-unit-price="5625"
+  data-product-name="B-1 Supreme Basmati Rice"
+  data-product-variant="INAM B-1 SUPREME STEAM"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/P56Db67C/b1-Supreme-Stm-300x300.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/P56Db67C/b1-Supreme-Stm-300x300.png" alt="INAM B-1 SUPREME STEAM">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM B-1 SUPREME STEAM</div>
+    <h3 class="title">B-1 Supreme</h3>
+    <p class="desc">Basmati Rice</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-b1-supreme">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-b1-supreme" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">6,375</span></div>
+        <div>Total: Rs. <span class="total-price">6,375</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 4.0 <span class="rcount">(27)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const baseUnitPrice = parseInt(card.dataset.unitPrice);
+
+      // KG per bag extract
+      const kgMatch = card.dataset.productSize.match(/\d+/);
+      const kgPerBag = kgMatch ? parseInt(kgMatch[0]) : 25;
+      const extraPerKg = 30;
+      const extraPerBag = kgPerBag * extraPerKg; // Rs. extra per bag
+
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = qty * (baseUnitPrice + extraPerBag);
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (qty * (baseUnitPrice + extraPerBag)).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+
+<!-- CARD — INAM B-2 SUPREME STEAM -->
+<article class="card tilt"
+  data-unit-price="4250"
+  data-product-name="B-2 Supreme Basmati Rice"
+  data-product-variant="INAM B-2 SUPREME STEAM"
+  data-product-size="25 KG"
+  data-product-img="https://i.postimg.cc/J0mtCJFS/B2-Supreme-Stm-300x300.png"
+  data-whatsapp="923150265629">
+
+  <a href="javascript:void(0)" class="img js-whatsapp-image">
+    <span class="badge hot">Hot</span>
+    <img src="https://i.postimg.cc/J0mtCJFS/B2-Supreme-Stm-300x300.png" alt="INAM B-2 SUPREME STEAM">
+  </a>
+
+  <div class="info">
+    <div class="cat">INAM B-2 SUPREME STEAM</div>
+    <h3 class="title">B-2 Supreme</h3>
+    <p class="desc">Basmati Rice</p>
+
+    <div class="swatches"><span class="swatch">25 KG</span></div>
+
+    <!-- Quantity Selector -->
+    <div class="order-controls">
+      <label for="qty-b2">Quantity (bags)</label>
+      <div class="qty-box">
+        <button class="qty-btn minus">−</button>
+        <input id="qty-b2" class="qty-input" type="number" min="1" value="1">
+        <button class="qty-btn plus">+</button>
+      </div>
+      <div class="price-info">
+        <div>Unit: Rs. <span class="unit-price">5,000</span></div>
+        <div>Total: Rs. <span class="total-price">5,000</span></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="javascript:void(0)" class="btn js-place-order"><span>Place Order</span></a>
+    </div>
+
+    <div class="meta">
+      <div class="rating">★ 5.0 <span class="rcount">(29)</span></div>
+      <div class="stock">In stock</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.currentScript.parentElement;
+      const baseUnitPrice = parseInt(card.dataset.unitPrice);
+
+      // KG per bag extract
+      const kgMatch = card.dataset.productSize.match(/\d+/);
+      const kgPerBag = kgMatch ? parseInt(kgMatch[0]) : 25;
+      const extraPerKg = 30;
+      const extraPerBag = kgPerBag * extraPerKg; // Rs. extra per bag
+
+      const productName = card.dataset.productName;
+      const productVariant = card.dataset.productVariant;
+      const productSize = card.dataset.productSize;
+      const productImg = card.dataset.productImg;
+      const whatsapp = card.dataset.whatsapp;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const totalPriceEl = card.querySelector('.total-price');
+      const minusBtn = card.querySelector('.qty-btn.minus');
+      const plusBtn = card.querySelector('.qty-btn.plus');
+      const orderBtn = card.querySelector('.js-place-order');
+      const imgLink = card.querySelector('.js-whatsapp-image');
+
+      function updateTotal() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        const total = qty * (baseUnitPrice + extraPerBag);
+        totalPriceEl.textContent = total.toLocaleString();
+      }
+
+      plusBtn.onclick = () => {
+        qtyInput.value = Math.min(50, parseInt(qtyInput.value) + 1);
+        updateTotal();
+      };
+
+      minusBtn.onclick = () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value) - 1);
+        updateTotal();
+      };
+
+      qtyInput.oninput = updateTotal;
+
+      function sendOrderMessage() {
+        const qty = parseInt(qtyInput.value);
+        const total = (qty * (baseUnitPrice + extraPerBag)).toLocaleString();
+        const msg =
+`Assalamualaikum 👋
+Main ye product order karna chahta/chahti hoon:
+
+📦 Product: ${productName}
+✨ Variant: ${productVariant}
+⚖️ Size: ${productSize}
+💰 Quantity: ${qty} bags
+💵 Total: Rs. ${total}
+
+🖼️ Product Image: ${productImg}
+
+Please confirm availability. Shukriya!`;
+
+        const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank");
+      }
+
+      orderBtn.onclick = sendOrderMessage;
+      imgLink.onclick = sendOrderMessage;
+
+      updateTotal();
+    })();
+  </script>
+</article>
+
+
+
+
+  </div>
+</div>
+
+<script>
+/* ==== Enhanced tilt effect ==== */
+const cards = document.querySelectorAll('.tilt');
+cards.forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width/2;
+    const centerY = rect.height/2;
+    const rotateX = ((y - centerY)/centerY) * 12; // deeper tilt
+    const rotateY = ((x - centerX)/centerX) * -12;
+    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+  });
+});
+</script>
+<!-- ===== FLOATING WHATSAPP BUTTON WITH IMAGE ICON ===== -->
+<a href="https://wa.me/923150265629" target="_blank" class="whatsapp-float" rel="noopener noreferrer">
+  <img src="https://i.postimg.cc/6TsVbK0L/whatsapp.png" alt="WhatsApp" class="wa-icon">
+  <span class="wa-float-number">WhatsApp</span>
+</a>
+
+<style>
+  /* ===== FLOATING WHATSAPP BUTTON ===== */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #25D366;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(37,211,102,0.3);
+    z-index: 9999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .wa-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .whatsapp-float:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(37,211,102,0.35);
+  }
+
+  .wa-float-number {
+    font-size: 1rem;
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .whatsapp-float {
+      padding: 10px 14px;
+      gap: 6px;
+    }
+    .wa-float-number { display: none; }
+  }
+</style>
+
+</body>
+<!-- SIMPLE FOOTER -->
+<footer style="background:#222; color:#fff; text-align:center; padding:20px; font-family:Poppins, sans-serif;">
+  <p>© 2025 SuNaZa RICE. All rights reserved.</p>
+</footer>
+
+</html>
